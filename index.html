@@ -8,6 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Space+Mono:wght@400;700&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body { font-family: 'Fira Code', monospace; background: #0a0a0a; color: #f0f0f0; min-height: 100vh; }
     a { color: inherit; text-decoration: none; }
  
@@ -23,11 +24,12 @@
  
     .hero {
       padding: 4rem 2rem 3rem; border-bottom: 2px solid #f0f0f0;
-      display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 0; align-items: stretch;
     }
     .hero-tag { font-size: 0.7rem; letter-spacing: 3px; color: #888; text-transform: uppercase; margin-bottom: 1rem; }
     .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 800; line-height: 0.95; letter-spacing: -1px; color: #f0f0f0; }
-    .hero-name span { color: #FFE600; display: block; }
+    .cursor { display: inline-block; width: 3px; height: 0.85em; background: #0a0a0a; margin-left: 4px; vertical-align: middle; animation: blink 1s step-end infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
     .hero-desc { margin-top: 1.5rem; font-size: 0.8rem; color: #aaa; max-width: 480px; line-height: 1.9; }
     .hero-cta { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
  
@@ -52,10 +54,12 @@
     .stat-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: #FFE600; line-height: 1; }
     .stat-label { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: #555; margin-top: 0.5rem; }
  
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0; }
-    .skill-item { padding: 1rem; border: 1px solid #1a1a1a; font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase; color: #888; transition: all 0.2s; cursor: default; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0; }
+    .skill-item { padding: 1.2rem 1rem; border: 1px solid #1a1a1a; font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase; color: #888; transition: all 0.2s ease; cursor: default; display:flex; flex-direction:column; align-items:center; text-align:center; gap:0.5rem; }
     .skill-item:hover { background: #FFE600; color: #0a0a0a; border-color: #FFE600; }
-    .skill-cat { font-size: 0.5rem; color: #444; margin-bottom: 0.4rem; letter-spacing: 1px; }
+    .skill-item:hover img { filter: brightness(0); }
+    .skill-item img { width: 32px; height: 32px; object-fit: contain; transition: filter 0.2s ease; }
+    .skill-cat { font-size: 0.5rem; color: #444; letter-spacing: 1px; }
  
     .exp-list { display: flex; flex-direction: column; gap: 0; }
     .exp-item { padding: 1.5rem; border: 1px solid #1a1a1a; transition: border-color 0.2s; }
@@ -113,12 +117,12 @@
 </nav>
  
 <section class="hero">
-  <div>
-    <p class="hero-tag">// Backend Engineer · Agentic AI · Full Stack</p>
-    <h1 class="hero-name">
-      Arsha R<br>
-      <span>Unnithan</span>
-    </h1>
+  <div style="padding: 3rem 3rem 3rem 2rem; border-right: 2px solid #f0f0f0; display:flex; flex-direction:column; justify-content:center;">
+    <div style="display:inline-block; background:#FFE600; padding:0.5rem 1rem; margin-bottom:1.5rem;">
+      <h1 class="hero-name" style="color:#0a0a0a; letter-spacing:-2px;">
+        Arsha R<br>Unnithan<span class="cursor"></span>
+      </h1>
+    </div>
     <p class="hero-desc">Full-stack systems engineer specialising in Agentic AI and backend architecture. I build intelligent, scalable systems — from REST & GraphQL APIs to AI-powered decision tools — and thrive where complex problems meet clean, production-grade code.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="mailto:arsharunnithan@gmail.com">Hire Me</a>
@@ -126,24 +130,56 @@
       <a class="btn btn-outline" href="https://github.com/arsharunnithan" target="_blank">GitHub</a>
     </div>
   </div>
-    <div class="hero-status">
+  <div class="hero-status" style="padding: 3rem 2rem; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:1.5rem;">
+    <div style="border: 1px solid #222; padding: 2rem; width:100%; display:flex; flex-direction:column; align-items:center;">
+      <div style="font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:#555;margin-bottom:1.25rem; text-align:center;">// what i do</div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.72rem;color:#888;white-space:nowrap;">
+          <span style="color:#FFE600;flex-shrink:0;">→</span> Agentic AI Systems
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.72rem;color:#888;white-space:nowrap;">
+          <span style="color:#FFE600;flex-shrink:0;">→</span> Backend Architecture
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.72rem;color:#888;white-space:nowrap;">
+          <span style="color:#FFE600;flex-shrink:0;">→</span> REST & GraphQL APIs
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.72rem;color:#888;white-space:nowrap;">
+          <span style="color:#FFE600;flex-shrink:0;">→</span> Full Stack Development
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;width:100%;">
+      <div style="border:1px solid #222;padding:1.25rem;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:#FFE600;line-height:1;">Java</div>
+        <div style="font-size:0.55rem;letter-spacing:2px;text-transform:uppercase;color:#555;margin-top:0.4rem;">Primary Lang</div>
+      </div>
+      <div style="border:1px solid #222;padding:1.25rem;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:#FFE600;line-height:1;">AI</div>
+        <div style="font-size:0.55rem;letter-spacing:2px;text-transform:uppercase;color:#555;margin-top:0.4rem;">Specialty</div>
+      </div>
+    </div>
     <div class="status-badge">
       <span class="status-dot"></span>
       Open to opportunities
     </div>
   </div>
 </section>
+</section>
  
 <section class="section">
   <div class="section-label">At a glance</div>
   <div class="stats-row">
     <div class="stat-item">
-      <div class="stat-num">4+</div>
+      <div class="stat-num" id="stat-years">0+</div>
       <div class="stat-label">Years experience</div>
     </div>
     <div class="stat-item">
-      <div class="stat-num">AI</div>
-      <div class="stat-label">Latest specialty</div>
+      <div class="stat-num" id="stat-start">2021</div>
+      <div class="stat-label">Started career</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat-present">2026</div>
+      <div class="stat-label">Present</div>
     </div>
     <div class="stat-item">
       <div class="stat-num">BSc</div>
@@ -230,26 +266,26 @@
 <section class="section" id="skills">
   <div class="section-label">Technical skills</div>
   <div class="skills-grid">
-    <div class="skill-item"><div class="skill-cat">Language</div>Java</div>
-    <div class="skill-item"><div class="skill-cat">Language</div>JavaScript</div>
-    <div class="skill-item"><div class="skill-cat">Backend</div>Spring Boot</div>
-    <div class="skill-item"><div class="skill-cat">Backend</div>Spring MVC</div>
-    <div class="skill-item"><div class="skill-cat">Backend</div>REST APIs</div>
-    <div class="skill-item"><div class="skill-cat">Backend</div>GraphQL</div>
-    <div class="skill-item"><div class="skill-cat">Backend</div>JPA / Hibernate</div>
-    <div class="skill-item"><div class="skill-cat">Frontend</div>Angular</div>
-    <div class="skill-item"><div class="skill-cat">Frontend</div>HTML / CSS</div>
-    <div class="skill-item"><div class="skill-cat">Database</div>PostgreSQL</div>
-    <div class="skill-item"><div class="skill-cat">Database</div>MongoDB</div>
-    <div class="skill-item"><div class="skill-cat">DevOps</div>Docker</div>
-    <div class="skill-item"><div class="skill-cat">DevOps</div>Jenkins</div>
-    <div class="skill-item"><div class="skill-cat">DevOps</div>Git / Maven</div>
-    <div class="skill-item"><div class="skill-cat">Testing</div>JUnit</div>
-    <div class="skill-item"><div class="skill-cat">Testing</div>Postman / Karate</div>
-    <div class="skill-item"><div class="skill-cat">AI</div>Agentic AI</div>
-    <div class="skill-item"><div class="skill-cat">AI</div>Prompt Design</div>
-    <div class="skill-item"><div class="skill-cat">AI</div>Topaz Fabric</div>
-    <div class="skill-item"><div class="skill-cat">Practice</div>Agile / CI/CD</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java"><div class="skill-cat">Language</div>Java</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript"><div class="skill-cat">Language</div>JavaScript</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring Boot"><div class="skill-cat">Backend</div>Spring Boot</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring MVC"><div class="skill-cat">Backend</div>Spring MVC</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" alt="REST APIs"><div class="skill-cat">Backend</div>REST APIs</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg" alt="GraphQL"><div class="skill-cat">Backend</div>GraphQL</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hibernate/hibernate-original.svg" alt="JPA"><div class="skill-cat">Backend</div>JPA / Hibernate</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" alt="Angular"><div class="skill-cat">Frontend</div>Angular</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML CSS"><div class="skill-cat">Frontend</div>HTML / CSS</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL"><div class="skill-cat">Database</div>PostgreSQL</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB"><div class="skill-cat">Database</div>MongoDB</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker"><div class="skill-cat">DevOps</div>Docker</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg" alt="Jenkins"><div class="skill-cat">DevOps</div>Jenkins</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"><div class="skill-cat">DevOps</div>Git / Maven</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/junit/junit-original.svg" alt="JUnit"><div class="skill-cat">Testing</div>JUnit</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="Postman"><div class="skill-cat">Testing</div>Postman / Karate</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" alt="AI"><div class="skill-cat">AI</div>Agentic AI</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/openai/openai-original.svg" alt="Prompt"><div class="skill-cat">AI</div>Prompt Design</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" alt="Topaz"><div class="skill-cat">AI</div>Topaz Fabric</div>
+    <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" alt="Agile"><div class="skill-cat">Practice</div>Agile / CI/CD</div>
   </div>
 </section>
  
@@ -301,10 +337,30 @@
     <p style="font-size:0.65rem;letter-spacing:3px;color:#555;text-transform:uppercase;margin-bottom:1rem;">// Let's connect</p>
     <h2 class="contact-headline">Open to what's <span>next.</span></h2>
     <div class="contact-info">
-      <div class="contact-row"><strong>Email</strong><a href="mailto:arsharunnithan@gmail.com">arsharunnithan@gmail.com</a></div>
-      <div class="contact-row"><strong>Phone</strong><span>+91-9496584951</span></div>
-      <div class="contact-row"><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/arsha-r-unnithan" target="_blank">arsha-r-unnithan</a></div>
-      <div class="contact-row"><strong>GitHub</strong><a href="https://github.com/arsharunnithan" target="_blank">arsharunnithan</a></div>
+      <div class="contact-row">
+        <strong>Email</strong>
+        <a href="mailto:arsharunnithan@gmail.com">arsharunnithan@gmail.com</a>
+        <button onclick="copyEmail()" id="copy-btn" title="Copy email" style="background:transparent;border:none;cursor:pointer;padding:0.2rem;display:flex;align-items:center;transition:all 0.2s;">
+          <svg id="copy-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </button>
+      </div>
+      <div class="contact-row"><strong>Phone</strong><span>+91-9496584951</span>
+        <button onclick="copyText(this, '+91-9496584951')" title="Copy phone" style="background:transparent;border:none;cursor:pointer;padding:0.2rem;display:flex;align-items:center;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+      <div class="contact-row"><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/arsha-r-unnithan" target="_blank">arsha-r-unnithan</a>
+        <button onclick="copyText(this, 'https://www.linkedin.com/in/arsha-r-unnithan')" title="Copy LinkedIn" style="background:transparent;border:none;cursor:pointer;padding:0.2rem;display:flex;align-items:center;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+      <div class="contact-row"><strong>GitHub</strong><a href="https://github.com/arsharunnithan" target="_blank">arsharunnithan</a>
+        <button onclick="copyText(this, 'https://github.com/arsharunnithan')" title="Copy GitHub" style="background:transparent;border:none;cursor:pointer;padding:0.2rem;display:flex;align-items:center;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
     </div>
   </div>
   <div style="padding:2rem;border:1px solid #1a1a1a;">
@@ -320,7 +376,59 @@
     <a href="https://www.linkedin.com/in/arsha-r-unnithan" target="_blank">LinkedIn</a>
     <a href="https://github.com/arsharunnithan" target="_blank">GitHub</a>
   </div>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="background:transparent;border:1px solid #333;color:#555;font-family:'Fira Code',monospace;font-size:0.6rem;letter-spacing:1px;padding:0.4rem 0.8rem;cursor:pointer;text-transform:uppercase;transition:all 0.2s;" onmouseover="this.style.borderColor='#FFE600';this.style.color='#FFE600'" onmouseout="this.style.borderColor='#333';this.style.color='#555'">Back to top ↑</button>
 </footer>
+ 
+<div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;width:0%;background:#FFE600;z-index:9999;transition:width 0.1s ease;"></div>
+ 
+<script>
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = (scrollTop / docHeight) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+</script>
+ 
+<script>
+  function countUp(el, start, end, duration, suffix) {
+    let startTime = null;
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(ease * (end - start) + start) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+ 
+  function copyText(btn, text) {
+    navigator.clipboard.writeText(text);
+    const svg = btn.querySelector('svg');
+    svg.setAttribute('stroke', '#FFE600');
+    setTimeout(() => svg.setAttribute('stroke', '#555'), 2000);
+  }
+ 
+  function copyEmail() {
+    navigator.clipboard.writeText('arsharunnithan@gmail.com');
+    const icon = document.getElementById('copy-icon');
+    icon.setAttribute('stroke', '#FFE600');
+    setTimeout(() => icon.setAttribute('stroke', '#555'), 2000);
+  }
+ 
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        countUp(document.getElementById('stat-years'), 0, 4, 1200, '+');
+        countUp(document.getElementById('stat-start'), 2015, 2021, 1400, '');
+        countUp(document.getElementById('stat-present'), 2020, 2026, 1400, '');
+      }
+    });
+  }, { threshold: 0.3 });
+ 
+  observer.observe(document.querySelector('.stats-row'));
+</script>
  
 </body>
 </html>
