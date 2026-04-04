@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Arsha R Unnithan — Backend Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Space+Mono:wght@400;700&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Space Mono', monospace; background: #0a0a0a; color: #f0f0f0; min-height: 100vh; }
+    body { font-family: 'Fira Code', monospace; background: #0a0a0a; color: #f0f0f0; min-height: 100vh; }
     a { color: inherit; text-decoration: none; }
-
+ 
     .nav {
       display: flex; justify-content: space-between; align-items: center;
       padding: 1.2rem 2rem; border-bottom: 2px solid #f0f0f0;
@@ -20,43 +20,43 @@
     .nav-links { display: flex; gap: 2rem; list-style: none; }
     .nav-links a { color: #f0f0f0; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; transition: color 0.2s; }
     .nav-links a:hover { color: #FFE600; }
-
+ 
     .hero {
       padding: 4rem 2rem 3rem; border-bottom: 2px solid #f0f0f0;
       display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end;
     }
     .hero-tag { font-size: 0.7rem; letter-spacing: 3px; color: #888; text-transform: uppercase; margin-bottom: 1rem; }
-    .hero-name { font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 800; line-height: 0.92; letter-spacing: -3px; color: #f0f0f0; }
+    .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 800; line-height: 0.95; letter-spacing: -1px; color: #f0f0f0; }
     .hero-name span { color: #FFE600; display: block; }
     .hero-desc { margin-top: 1.5rem; font-size: 0.8rem; color: #aaa; max-width: 480px; line-height: 1.9; }
     .hero-cta { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
-
-    .btn { padding: 0.8rem 1.8rem; font-family: 'Space Mono', monospace; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border: 2px solid #f0f0f0; transition: all 0.2s; display: inline-block; }
+ 
+    .btn { padding: 0.8rem 1.8rem; font-family: 'Fira Code', monospace; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border: 2px solid #f0f0f0; transition: all 0.2s; display: inline-block; }
     .btn-primary { background: #FFE600; color: #0a0a0a; border-color: #FFE600; }
     .btn-primary:hover { background: #f0f0f0; border-color: #f0f0f0; }
     .btn-outline { background: transparent; color: #f0f0f0; }
     .btn-outline:hover { background: #f0f0f0; color: #0a0a0a; }
-
+ 
     .hero-status { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
     .status-badge { display: flex; align-items: center; gap: 0.5rem; font-size: 0.65rem; letter-spacing: 1px; color: #aaa; }
     .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #00ff87; animation: pulse 2s infinite; }
     @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
     .hero-number { font-family: 'Syne', sans-serif; font-size: 5rem; font-weight: 800; color: #1a1a1a; line-height: 1; }
-
+ 
     .section { padding: 3rem 2rem; border-bottom: 2px solid #f0f0f0; }
     .section-label { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: #555; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem; }
     .section-label::after { content: ''; flex: 1; height: 1px; background: #222; }
-
+ 
     .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; }
     .stat-item { padding: 2rem; border: 1px solid #1a1a1a; text-align: center; }
     .stat-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: #FFE600; line-height: 1; }
     .stat-label { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: #555; margin-top: 0.5rem; }
-
+ 
     .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0; }
     .skill-item { padding: 1rem; border: 1px solid #1a1a1a; font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase; color: #888; transition: all 0.2s; cursor: default; }
     .skill-item:hover { background: #FFE600; color: #0a0a0a; border-color: #FFE600; }
     .skill-cat { font-size: 0.5rem; color: #444; margin-bottom: 0.4rem; letter-spacing: 1px; }
-
+ 
     .exp-list { display: flex; flex-direction: column; gap: 0; }
     .exp-item { padding: 1.5rem; border: 1px solid #1a1a1a; transition: border-color 0.2s; }
     .exp-item:hover { border-color: #FFE600; }
@@ -68,7 +68,7 @@
     .exp-bullets { list-style: none; padding: 0; }
     .exp-bullets li { font-size: 0.72rem; color: #777; line-height: 1.8; padding-left: 1rem; position: relative; }
     .exp-bullets li::before { content: '→'; position: absolute; left: 0; color: #FFE600; }
-
+ 
     .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; }
     .project-card { border: 1px solid #1a1a1a; padding: 1.5rem; transition: border-color 0.2s; }
     .project-card:hover { border-color: #FFE600; }
@@ -78,7 +78,7 @@
     .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .tag { font-size: 0.58rem; letter-spacing: 1px; text-transform: uppercase; padding: 0.2rem 0.6rem; border: 1px solid #2a2a2a; color: #666; }
     .tag-accent { border-color: #FFE600; color: #FFE600; }
-
+ 
     .contact-section { padding: 4rem 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
     .contact-headline { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; line-height: 1; letter-spacing: -2px; }
     .contact-headline span { color: #FFE600; }
@@ -87,12 +87,12 @@
     .contact-row strong { color: #FFE600; font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; min-width: 70px; }
     .contact-row a { color: #888; transition: color 0.2s; }
     .contact-row a:hover { color: #FFE600; }
-
+ 
     .footer { padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.6rem; letter-spacing: 1px; color: #333; text-transform: uppercase; border-top: 1px solid #1a1a1a; }
     .social-links { display: flex; gap: 1.5rem; }
     .social-links a { color: #444; font-size: 0.6rem; letter-spacing: 1px; transition: color 0.2s; }
     .social-links a:hover { color: #FFE600; }
-
+ 
     @media(max-width: 640px) {
       .hero { grid-template-columns: 1fr; }
       .hero-status { align-items: flex-start; flex-direction: row; flex-wrap: wrap; gap: 1rem; }
@@ -102,7 +102,7 @@
   </style>
 </head>
 <body>
-
+ 
 <nav class="nav" style="justify-content:center;">
   <ul class="nav-links">
     <li><a href="#experience">Experience</a></li>
@@ -111,7 +111,7 @@
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
-
+ 
 <section class="hero">
   <div>
     <p class="hero-tag">// Backend Engineer · Agentic AI · Full Stack</p>
@@ -133,7 +133,7 @@
     </div>
   </div>
 </section>
-
+ 
 <section class="section">
   <div class="section-label">At a glance</div>
   <div class="stats-row">
@@ -151,11 +151,11 @@
     </div>
   </div>
 </section>
-
+ 
 <section class="section" id="experience">
   <div class="section-label">Experience</div>
   <div class="exp-list">
-
+ 
     <div class="exp-item">
       <div class="exp-header">
         <div>
@@ -172,7 +172,7 @@
         <li>Worked on prompt design, agent orchestration, and explainable AI behavior in production environments.</li>
       </ul>
     </div>
-
+ 
     <div class="exp-item">
       <div class="exp-header">
         <div>
@@ -190,7 +190,7 @@
         <li>Implemented API versioning, logging, and debugging mechanisms for production monitoring.</li>
       </ul>
     </div>
-
+ 
     <div class="exp-item">
       <div class="exp-header">
         <div>
@@ -207,7 +207,7 @@
         <li>Wrote JUnit tests and supported CI/CD pipelines for reliable deployments.</li>
       </ul>
     </div>
-
+ 
     <div class="exp-item">
       <div class="exp-header">
         <div>
@@ -223,10 +223,10 @@
         <li>Collaborated with developers on defect analysis and system-level quality improvements.</li>
       </ul>
     </div>
-
+ 
   </div>
 </section>
-
+ 
 <section class="section" id="skills">
   <div class="section-label">Technical skills</div>
   <div class="skills-grid">
@@ -252,11 +252,11 @@
     <div class="skill-item"><div class="skill-cat">Practice</div>Agile / CI/CD</div>
   </div>
 </section>
-
+ 
 <section class="section" id="projects">
   <div class="section-label">Key projects</div>
   <div class="projects-grid">
-
+ 
     <div class="project-card">
       <div class="project-num">01</div>
       <div class="project-title">Agentic AI BA Assistant</div>
@@ -268,7 +268,7 @@
         <span class="tag">Agent Orchestration</span>
       </div>
     </div>
-
+ 
     <div class="project-card">
       <div class="project-num">02</div>
       <div class="project-title">Automation Testing Platform</div>
@@ -280,7 +280,7 @@
         <span class="tag">PostgreSQL</span>
       </div>
     </div>
-
+ 
     <div class="project-card">
       <div class="project-num">03</div>
       <div class="project-title">Online Ticket Booking App</div>
@@ -292,10 +292,10 @@
         <span class="tag">JUnit</span>
       </div>
     </div>
-
+ 
   </div>
 </section>
-
+ 
 <section class="contact-section" id="contact">
   <div>
     <p style="font-size:0.65rem;letter-spacing:3px;color:#555;text-transform:uppercase;margin-bottom:1rem;">// Let's connect</p>
@@ -312,7 +312,7 @@
     <a class="btn btn-primary" href="mailto:arsharunnithan@gmail.com">Get in Touch</a>
   </div>
 </section>
-
+ 
 <footer class="footer">
   <span>© 2026 Arsha R Unnithan</span>
   <div class="social-links">
@@ -321,6 +321,6 @@
     <a href="https://github.com/arsharunnithan" target="_blank">GitHub</a>
   </div>
 </footer>
-
+ 
 </body>
 </html>
